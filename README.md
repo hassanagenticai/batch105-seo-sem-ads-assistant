@@ -1,8 +1,5 @@
 # SEO & Google Ads (SEM) Assistant
 
-- **Course:** Agentic AI — Batch 105
-- **Instructor:** Sir Zeeshan Ali (P2P Clouds, Lahore, Pakistan)
-
 ## Problem Statement
 
 Small businesses and students often struggle to launch Google Ads and connect paid search with SEO: which campaign type to choose, how to track conversions, how to read results, and what to change next. This Streamlit app combines a guide-based chatbot with practical tools that cover the full Google Ads journey: **setup → campaigns → optimisation → results summary**.
