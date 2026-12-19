@@ -52,9 +52,22 @@ class Chunk:
         return f"{self.doc} › {self.heading}"
 
 
+def find_guides(folder: Path = KNOWLEDGE_DIR) -> list:
+    """Guides live in knowledge/, but also accept numbered guide files placed next to the code."""
+    folder = Path(folder)
+    found = sorted(folder.glob("*.md")) if folder.is_dir() else []
+    if not found:
+        found = sorted(folder.parent.glob("[0-9][0-9]_*.md"))
+    return found
+
+
 def load_chunks(folder: Path = KNOWLEDGE_DIR) -> list:
+    paths = find_guides(folder)
+    if not paths:
+        raise FileNotFoundError("No guide files found. Upload the 12 numbered .md guides (01_..., 02_..., ...) "
+                                "to the repository, ideally inside a folder named knowledge.")
     chunks = []
-    for path in sorted(Path(folder).glob("*.md")):
+    for path in paths:
         doc, heading, buffer = path.stem, "Overview", []
         lines = path.read_text(encoding="utf-8").splitlines()
 

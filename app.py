@@ -9,7 +9,9 @@ from bot_core import WELCOME, answer, build_retriever, llm_configured
 
 st.set_page_config(page_title="SEO & Google Ads Assistant", page_icon="📈", layout="wide")
 
-SAMPLE_CSV = Path(__file__).parent / "sample_data" / "sample_campaigns.csv"
+_HERE = Path(__file__).parent
+SAMPLE_CSV = next((p for p in (_HERE / "sample_data" / "sample_campaigns.csv", _HERE / "sample_campaigns.csv")
+                   if p.exists()), _HERE / "sample_data" / "sample_campaigns.csv")
 QUICK_QUESTIONS = [
     "How do I create a Google Ads account?",
     "Which campaign type should I start with?",
@@ -38,6 +40,13 @@ CHECKLIST = {
 @st.cache_resource
 def get_retriever():
     return build_retriever()
+
+
+try:
+    get_retriever()
+except FileNotFoundError as exc:
+    st.error(str(exc))
+    st.stop()
 
 
 def ask(question: str) -> None:
